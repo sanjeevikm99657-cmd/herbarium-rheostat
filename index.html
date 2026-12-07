@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0982: Herbarium Rheostat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <main id="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Herbarium Rheostat Game Canvas"></canvas>
+
+      <!-- Title / Level Select Overlay -->
+      <section id="menu-overlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="game-title">
+        <div class="panel brass-panel menu-panel">
+          <div class="eyebrow">CONSERVATORY EMERGENCY PROTOCOL · G0982</div>
+          <h1 id="game-title">HERBARIUM RHEOSTAT</h1>
+          <p class="subtitle">
+            Modulate pressed-flora rheostats to clear conveyor crossings without waking sound-sensitive sentries or stirring drifting spore clouds.
+          </p>
+
+          <div class="rules-grid">
+            <div class="rule-card">
+              <span class="rule-badge amber">1 · RHEOSTATS</span>
+              <p>Drag dials, scroll mouse wheel, or use <strong>1–4</strong> + <strong>A/D</strong> (hold <strong>Shift</strong> for quiet fine-tune) to vary lane speed.</p>
+            </div>
+            <div class="rule-card">
+              <span class="rule-badge crimson">2 · SENTRIES</span>
+              <p>Rapid dial turns emit acoustic ripples. Keep noise away from patrolling sentries—especially during golden listening scans.</p>
+            </div>
+            <div class="rule-card">
+              <span class="rule-badge spore">3 · SPORE-DRIFT</span>
+              <p>Wait for bioluminescent spore clouds to drift clear of a dial before adjusting it, or contamination &amp; static spike.</p>
+            </div>
+          </div>
+
+          <div class="level-select-header">SELECT CONSERVATORY WING</div>
+          <div id="level-cards" class="level-cards"></div>
+
+          <div class="menu-actions">
+            <button id="btn-play-selected" class="btn primary">ENTER CONSERVATORY</button>
+            <button id="btn-toggle-mute-menu" class="btn secondary">SOUND: ON</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-overlay" class="overlay" role="dialog" aria-modal="true">
+        <div class="panel brass-panel compact-panel">
+          <div class="eyebrow">CONSERVATORY SUSPENDED</div>
+          <h2>PAUSED</h2>
+          <p class="subtitle">Air dampers locked. Resume to continue modulating the network.</p>
+          <div class="controls-strip">
+            <span><kbd>1</kbd>–<kbd>4</kbd> Select Dial</span>
+            <span><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Modulate</span>
+            <span><kbd>Shift</kbd> Quiet Turn</span>
+            <span><kbd>R</kbd> Instant Restart</span>
+            <span><kbd>Space</kbd> Pause</span>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn primary">RESUME</button>
+            <button id="btn-pause-restart" class="btn secondary">RESTART LEVEL</button>
+            <button id="btn-pause-menu" class="btn ghost">LEVEL SELECT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result (Win / Lose / Campaign Complete) Overlay -->
+      <section id="result-overlay" class="overlay" role="dialog" aria-modal="true">
+        <div class="panel brass-panel compact-panel">
+          <div id="result-eyebrow" class="eyebrow">SHIFT REPORT</div>
+          <h2 id="result-title">CONSERVATORY STABILIZED</h2>
+          <p id="result-reason" class="subtitle"></p>
+          <div id="result-stats" class="stats-row"></div>
+          <div class="menu-actions">
+            <button id="btn-result-next" class="btn primary">NEXT WING</button>
+            <button id="btn-result-retry" class="btn secondary">RETRY (R)</button>
+            <button id="btn-result-menu" class="btn ghost">LEVEL SELECT</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
